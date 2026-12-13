@@ -93,15 +93,14 @@ folder gets an offer to run setup. Codex may not run the plugin's hook. If it do
 
 ## How it works
 
+A hook adds the registry to context when a session starts. After that:
+
 ```mermaid
 flowchart LR
-  A[Session starts] --> B[Hook adds the registry to context]
-  B --> C[You describe a task]
-  C --> D[Match it to a row]
-  D --> E{Heavy skill?}
-  E -- yes --> F[Ask you first]
-  E -- no --> G[Load the skill and start]
-  F --> G
+  A[Your task] --> B[Match a row]
+  B --> C{Heavy skill?}
+  C -- no --> D[Load it]
+  C -- yes --> E[Ask first] --> D
 ```
 
 A skill counts as heavy when it spawns agents, spends credits, deploys or publishes. Routing is an
