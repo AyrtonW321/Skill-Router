@@ -7,15 +7,31 @@ const path = require('path');
 
 const home = os.homedir();
 const claude = path.join(home, '.claude');
-const registryFile = path.join(__dirname, '..', 'registry.json');
+const registryFile = require('./registry-path.js')();
 
-const json = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return fallback; } };
-const list = (dir) => { try { return fs.readdirSync(dir); } catch { return []; } };
+const json = (file, fallback) => {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return fallback;
+  }
+};
+const list = (dir) => {
+  try {
+    return fs.readdirSync(dir);
+  } catch {
+    return [];
+  }
+};
 const skillsIn = (dir) => list(dir).filter((n) => fs.existsSync(path.join(dir, n, 'SKILL.md')));
 
 function installed() {
-  const on = new Set([...skillsIn(path.join(claude, 'skills')), ...skillsIn(path.join(home, '.codex', 'skills'))]);
-  for (const f of list(path.join(claude, 'commands'))) if (f.endsWith('.md')) on.add(f.slice(0, -3));
+  const on = new Set([
+    ...skillsIn(path.join(claude, 'skills')),
+    ...skillsIn(path.join(home, '.codex', 'skills')),
+  ]);
+  for (const f of list(path.join(claude, 'commands')))
+    if (f.endsWith('.md')) on.add(f.slice(0, -3));
 
   const enabled = json(path.join(claude, 'settings.json'), {}).enabledPlugins || {};
   const plugins = json(path.join(claude, 'plugins', 'installed_plugins.json'), {}).plugins || {};
@@ -24,13 +40,15 @@ function installed() {
     if (plugin === 'router') continue;
     if (!enabled[id]) continue;
     for (const s of skillsIn(path.join(entry.installPath, 'skills'))) on.add(`${plugin}:${s}`);
-    for (const f of list(path.join(entry.installPath, 'commands'))) if (f.endsWith('.md')) on.add(`${plugin}:${f.slice(0, -3)}`);
+    for (const f of list(path.join(entry.installPath, 'commands')))
+      if (f.endsWith('.md')) on.add(`${plugin}:${f.slice(0, -3)}`);
     if (fs.existsSync(path.join(entry.installPath, 'SKILL.md'))) on.add(`${plugin}:${plugin}`);
   }
   return on;
 }
 
-const routed = (reg) => new Set(reg.tasks.flatMap((t) => [...t.use, ...(t.also || []).map((a) => a.skill)]));
+const routed = (reg) =>
+  new Set(reg.tasks.flatMap((t) => [...t.use, ...(t.also || []).map((a) => a.skill)]));
 
 const registry = json(registryFile);
 if (!registry) throw new Error(`cannot read ${registryFile}`);

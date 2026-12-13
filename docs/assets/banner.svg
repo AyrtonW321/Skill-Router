@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Skill Router: one prompt routed to the right skill">
+  <rect width="1200" height="360" rx="20" fill="#0d1117"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="70" y="160" font-size="54" font-weight="700" fill="#f0f6fc">Skill Router</text>
+    <text x="72" y="205" font-size="21" fill="#8b949e">many skills, the right one</text>
+    <text x="72" y="238" font-size="21" fill="#8b949e">for each task</text>
+  </g>
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M640 180 H700" stroke="#2dd4bf"/>
+    <path d="M700 180 C770 180 770 70 850 70" stroke="#30363d"/>
+    <path d="M700 180 C770 180 770 143 850 143" stroke="#2dd4bf"/>
+    <path d="M700 180 C770 180 770 217 850 217" stroke="#30363d"/>
+    <path d="M700 180 C770 180 770 290 850 290" stroke="#30363d"/>
+  </g>
+  <circle cx="700" cy="180" r="10" fill="#2dd4bf"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">
+    <rect x="486" y="156" width="154" height="48" rx="10" fill="#161b22" stroke="#2dd4bf"/>
+    <text x="563" y="187" text-anchor="middle" fill="#f0f6fc">your task</text>
+    <rect x="850" y="46" width="280" height="48" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="990" y="77" text-anchor="middle" fill="#8b949e">brainstorming</text>
+    <rect x="850" y="119" width="280" height="48" rx="10" fill="#2dd4bf"/>
+    <text x="990" y="150" text-anchor="middle" fill="#0d1117" font-weight="700">debugging</text>
+    <rect x="850" y="193" width="280" height="48" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="990" y="224" text-anchor="middle" fill="#8b949e">code review</text>
+    <rect x="850" y="266" width="280" height="48" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="990" y="297" text-anchor="middle" fill="#8b949e">ui polish</text>
+  </g>
+</svg>

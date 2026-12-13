@@ -7,7 +7,7 @@ description: Use when the session-start note asks to route the first prompt, or 
 
 Pick the skills for this task from the registry, load them, start work.
 
-The registry table (`router registry`) was added to context at session start. Use it; do not read any file. If it is not in context (Codex without plugin hooks), read `OneDrive/Documents/Coding/skill-router/registry.json` under the home folder.
+The registry table (`router registry`) was added to context at session start. Use it; do not read any file. If it is not in context (Codex without plugin hooks), read `.skill-router/registry.json` under the home folder if it exists, else `registry.json` two folders above this skill.
 
 1. Small talk or a quick factual question: load nothing, say nothing, just answer.
 2. Match the task against each row. Take the skills after `=>`, plus an `also` skill only if its condition applies. At most `maxPicks` skills in total. Several rows can match.

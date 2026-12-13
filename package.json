@@ -1,0 +1,19 @@
+{
+  "name": "skill-router",
+  "version": "0.2.0",
+  "description": "Picks which skills to load for a task, in Claude Code and Codex.",
+  "author": "Ayrton Wong",
+  "homepage": "https://github.com/AyrtonW321/Skill-Router",
+  "repository": "github:AyrtonW321/Skill-Router",
+  "bugs": "https://github.com/AyrtonW321/Skill-Router/issues",
+  "bin": {
+    "skill-router": "scripts/install.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/router.test.js"
+  },
+  "private": true
+}
