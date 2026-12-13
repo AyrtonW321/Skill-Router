@@ -1,6 +1,8 @@
 {
   "name": "skill-router",
-  "description": "Personal skill router.",
+  "description": "Routes each task to the right skills.",
   "owner": { "name": "Ayrton Wong" },
-  "plugins": [{ "name": "router", "description": "Skill router.", "source": "./" }]
+  "plugins": [
+    { "name": "router", "description": "Skill router for Claude Code and Codex.", "source": "./" }
+  ]
 }

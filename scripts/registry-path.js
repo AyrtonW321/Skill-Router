@@ -6,3 +6,4 @@ const path = require('path');
 const own = path.join(os.homedir(), '.skill-router', 'registry.json');
 
 module.exports = () => (fs.existsSync(own) ? own : path.join(__dirname, '..', 'registry.json'));
+module.exports.own = own;

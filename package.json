@@ -1,6 +1,6 @@
 {
   "name": "skill-router",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Picks which skills to load for a task, in Claude Code and Codex.",
   "author": "Ayrton Wong",
   "homepage": "https://github.com/AyrtonW321/Skill-Router",

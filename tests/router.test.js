@@ -49,6 +49,26 @@ test('setup is offered only in an empty project folder', () => {
   assert.doesNotMatch(hook(project), /router:setup/);
 });
 
+test('router:init is suggested until you have your own table', () => {
+  assert.match(hook(project), /router:init/);
+});
+
+test('scan lists installed skills with their descriptions', () => {
+  const dir = path.join(home, '.claude', 'skills', 'demo');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, 'SKILL.md'),
+    '---\nname: demo\ndescription: >-\n  Use when\n  testing.\n---\n',
+  );
+  const env = { ...process.env, HOME: home, USERPROFILE: home };
+  delete env.CLAUDE_CONFIG_DIR;
+  delete env.CODEX_HOME;
+  const out = execFileSync(process.execPath, [path.join(root, 'scripts', 'scan.js'), '--list'], {
+    env,
+  });
+  assert.deepStrictEqual(JSON.parse(out), [{ name: 'demo', description: 'Use when testing.' }]);
+});
+
 test('the registry table reaches the session', () => {
   assert.match(hook(project), /- bug:/);
 });
@@ -59,6 +79,7 @@ test('your own registry copy wins over the shipped one', () => {
   fs.mkdirSync(dir);
   fs.writeFileSync(path.join(dir, 'registry.json'), JSON.stringify(own));
   assert.match(hook(project), /- mine:/);
+  assert.doesNotMatch(hook(project), /router:init/);
 });
 
 test('the installer parses', () => {

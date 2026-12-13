@@ -19,7 +19,7 @@ Set up a project. An empty folder (nothing but `.git`, `.claude` or `.codex`) ge
    | Other        | the framework's official starter                  |
 
 3. Repo basics: `git init` unless `git rev-parse --show-toplevel` already prints this folder (the home folder is a repo, so "inside a repo" is not enough). Add `.gitignore` entries (`.env*`, dependencies, build output) and a short `README.md`, without replacing what the scaffolder wrote.
-4. Project instructions. Put this section in `AGENTS.md` (read by Codex), and make `CLAUDE.md` contain `@AGENTS.md`. If either file exists, append to it. If `<!-- skill-router -->` is already there, change nothing.
+4. Project instructions. Put this section in `AGENTS.md` (read by Codex), and make `CLAUDE.md` contain `@AGENTS.md`. If either file exists, append to it. If `<!-- skill-router -->` is already there, change nothing. Under Skills, keep only the lines whose skill is installed, and drop the names of missing ones.
 
    ```markdown
    <!-- skill-router -->

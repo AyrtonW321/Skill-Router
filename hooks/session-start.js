@@ -8,6 +8,10 @@ const ROUTE =
   'skill-router: on the first user message of this session that asks for a task, ' +
   'invoke the router:route skill with it before other work. ' +
   'Skip greetings, and skip if it already ran.';
+const INIT =
+  'skill-router: this user has no skill table of their own yet, so the starter table is in use. ' +
+  'Tell them once, in one line, that router:init builds one from their installed skills. ' +
+  'Do not run it unasked, and do not wait for an answer.';
 const SETUP =
   'skill-router: this folder is empty. Before other work on the first user message, ' +
   'ask "Set up this project?" and run the router:setup skill only on yes. ' +
@@ -26,7 +30,7 @@ function table() {
         t.off ? ` | off: ${t.off.join(', ')}` : '',
       ].join(''),
     );
-    const limits = `maxPicks ${reg.maxPicks}; heavy: ${reg.heavy.join(', ')}`;
+    const limits = `maxPicks ${reg.maxPicks || 3}; heavy: ${(reg.heavy || []).join(', ')}`;
     return [head, `router registry (${limits})`, ...rows].join('\n');
   } catch (error) {
     return `${head}\nThe registry could not be read (${error.message}). Tell the user.`;
@@ -51,15 +55,16 @@ try {
   // No input: fall back to the current folder.
 }
 
-// Setup is only offered when a session starts, not after resume or compaction.
+// Offers are only made when a session starts, not after resume or compaction.
 const fresh = !input.source || input.source === 'startup' || input.source === 'clear';
-const note = fresh && isEmptyProject(path.resolve(input.cwd || process.cwd())) ? SETUP : ROUTE;
+const notes = [fresh && isEmptyProject(path.resolve(input.cwd || process.cwd())) ? SETUP : ROUTE];
+if (fresh && registryPath() !== registryPath.own) notes.push(INIT);
 
 process.stdout.write(
   JSON.stringify({
     hookSpecificOutput: {
       hookEventName: 'SessionStart',
-      additionalContext: `${note}\n\n${table()}`,
+      additionalContext: `${notes.join('\n')}\n\n${table()}`,
     },
   }),
 );

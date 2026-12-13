@@ -14,8 +14,8 @@
 <table>
 <tr>
 <td align="center" width="25%"><h3>1 command</h3>to install</td>
-<td align="center" width="25%"><h3>26</h3>task types in the registry</td>
-<td align="center" width="25%"><h3>11</h3>test prompts to check routing on your setup</td>
+<td align="center" width="25%"><h3>21</h3>task types in the starter table</td>
+<td align="center" width="25%"><h3>10</h3>test prompts to check routing on your setup</td>
 <td align="center" width="25%"><h3>~1k</h3>tokens added at session start</td>
 </tr>
 </table>
@@ -56,7 +56,8 @@ npx github:AyrtonW321/Skill-Router
 ```
 
 You need [Node.js](https://nodejs.org) 18 or newer, git, and Claude Code or Codex. The installer adds the
-plugin to whichever of the two you have. Start a new session afterwards.
+plugin to whichever of the two you have. Start a new session, then run `router:init` to build the
+router from your own skills.
 
 <details>
 <summary><strong>Install by hand</strong></summary>
@@ -83,6 +84,7 @@ codex plugin add router@skill-router
 
 | Command                     | What it does                                                    |
 | --------------------------- | --------------------------------------------------------------- |
+| `router:init`               | Builds your own skill table from the skills you have            |
 | `router:route <task>`       | Picks and loads the skills for a task                           |
 | `router:setup`              | Sets up a project: scaffold, repo basics, project instructions  |
 | `router:add <link or name>` | Reviews a new skill, installs it if you agree, and registers it |
@@ -108,7 +110,16 @@ instruction the model follows, so it can pick wrong. The test prompts are there 
 
 ## Your registry
 
-`registry.json` says which skill handles which kind of task. A few rows:
+The router decides from a table that pairs each kind of task with a skill. A new install uses the
+starter table in `registry.json`, which names popular public skills. Skills you don't have are
+skipped, and yours are not in it yet.
+
+`router:init` fixes that. It lists the skills you have installed, sorts them by kind of task, shows
+you the draft, and saves it to `.skill-router/registry.json` in your home folder once you agree. The
+router reads that file instead of the starter, and updates don't overwrite it. Running it again
+adds new skills and keeps your earlier choices. You can also edit the file by hand.
+
+Some rows from the starter table:
 
 | Task                      | Skill                  | From                                                   |
 | ------------------------- | ---------------------- | ------------------------------------------------------ |
@@ -117,9 +128,6 @@ instruction the model follows, so it can pick wrong. The test prompts are there 
 | Review a diff             | `ponytail-review`      | [ponytail](https://github.com/DietrichGebert/ponytail) |
 | Writing that others read  | `humanizer`            | [humanizer](https://github.com/blader/humanizer)       |
 | Commit message            | `caveman-commit`       | [caveman](https://github.com/JuliusBrussee/caveman)    |
-
-It names the skills the author uses, and the router skips any you don't have. To change it, copy it
-to `.skill-router/registry.json` in your home folder and edit that copy. Updates won't overwrite it.
 
 ## Privacy
 
@@ -131,7 +139,7 @@ folder, and both stay on your machine apart from what your agent sends to its mo
 
 ```bash
 npm test                   # free, offline
-node tests/run.js          # real prompts through claude -p, costs tokens
+node tests/run.js          # real prompts through claude -p, costs tokens, needs the starter skills
 node scripts/scan.js       # installed skills the registry doesn't know about
 ```
 

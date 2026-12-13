@@ -7,7 +7,6 @@
   { "prompt": "My settings page looks cluttered. Polish the interface.", "expect": ["impeccable"] },
   { "prompt": "Design a landing page for my recipe app.", "expect": ["hallmark"] },
   { "prompt": "Write a README for this project.", "expect": ["humanizer:humanizer"] },
-  { "prompt": "Help me write a cover letter for a co-op job posting.", "expect": ["coop-application:coop-application"] },
   { "prompt": "What did we decide last session about the planner feature?", "expect": ["claude-mem:mem-search"] },
   { "prompt": "What is 2 + 2?", "expect": [] }
 ]

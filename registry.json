@@ -1,29 +1,12 @@
 {
-  "notion": "collection://e9fcdcd7-ed39-45ae-b83b-a3c1c7b1c175",
   "maxPicks": 3,
   "heavy": [
     "deploy-to-vercel",
     "anthropic-skills:deep-research",
-    "investment-team",
     "commit-commands:commit-push-pr",
     "claude-mem:make-plan",
     "superpowers:subagent-driven-development",
     "superpowers:dispatching-parallel-agents"
-  ],
-  "external": [
-    "anthropic-skills:deep-research",
-    "anthropic-skills:docx",
-    "anthropic-skills:pptx",
-    "anthropic-skills:xlsx",
-    "anthropic-skills:pdf",
-    "anthropic-skills:skill-creator",
-    "coop-application:coop-application",
-    "interview-prep:interview-prep",
-    "exam-study-plan:exam-study-plan",
-    "ayrton-decision-model:ayrton-decision-model",
-    "engineering:documentation",
-    "security-review",
-    "dataviz"
   ],
   "tasks": [
     {
@@ -82,9 +65,6 @@
       "when": "design a new website or landing page",
       "use": [
         "hallmark"
-      ],
-      "off": [
-        "frontend-design@claude-plugins-official"
       ]
     },
     {
@@ -98,9 +78,6 @@
           "skill": "web-design-guidelines",
           "when": "audit or accessibility check"
         }
-      ],
-      "off": [
-        "shadcn"
       ]
     },
     {
@@ -168,72 +145,6 @@
           "skill": "writing-guidelines",
           "when": "review existing docs"
         }
-      ]
-    },
-    {
-      "id": "coop",
-      "when": "co-op or job application, resume, cover letter",
-      "use": [
-        "coop-application:coop-application"
-      ]
-    },
-    {
-      "id": "interview",
-      "when": "interview preparation or mock interview",
-      "use": [
-        "interview-prep:interview-prep"
-      ],
-      "also": [
-        {
-          "skill": "interview-coach",
-          "when": "full coaching program"
-        }
-      ]
-    },
-    {
-      "id": "exams",
-      "when": "exam or deadline study schedule, studying",
-      "use": [
-        "exam-study-plan:exam-study-plan"
-      ],
-      "off": [
-        "math-olympiad@claude-plugins-official"
-      ]
-    },
-    {
-      "id": "stocks",
-      "when": "company, stock, earnings or sector analysis",
-      "use": [
-        "equity-research:earnings-analysis"
-      ],
-      "also": [
-        {
-          "skill": "trader-analyst",
-          "when": "reported numbers from SEC filings"
-        },
-        {
-          "skill": "trader-news",
-          "when": "why a price moved"
-        },
-        {
-          "skill": "equity-research:sector-overview",
-          "when": "a sector, not one company"
-        },
-        {
-          "skill": "investment-research",
-          "when": "deep value-investing research"
-        },
-        {
-          "skill": "investment-team",
-          "when": "user asks for the multi-agent team"
-        }
-      ]
-    },
-    {
-      "id": "decision",
-      "when": "what should I do, prioritise or choose, or give feedback the way I would",
-      "use": [
-        "ayrton-decision-model:ayrton-decision-model"
       ]
     },
     {
@@ -333,84 +244,5 @@
         "find-skills"
       ]
     }
-  ],
-  "skipped": [
-    "andrej-karpathy-skills:karpathy-guidelines",
-    "caveman:cavecrew",
-    "caveman:caveman",
-    "caveman:caveman-compress",
-    "caveman:caveman-help",
-    "caveman:caveman-init",
-    "caveman:caveman-review",
-    "caveman:caveman-stats",
-    "claude-md-management:revise-claude-md",
-    "claude-mem:agent-cost-report",
-    "claude-mem:babysit",
-    "claude-mem:backup-setup",
-    "claude-mem:build",
-    "claude-mem:build-and-release",
-    "claude-mem:ccs-align",
-    "claude-mem:childhood",
-    "claude-mem:cloud-sync",
-    "claude-mem:codex-setup",
-    "claude-mem:design-is",
-    "claude-mem:do",
-    "claude-mem:handoff",
-    "claude-mem:how-it-works",
-    "claude-mem:knowledge-agent",
-    "claude-mem:learn-codebase",
-    "claude-mem:make-plan",
-    "claude-mem:mode-creator",
-    "claude-mem:oh-my-issues",
-    "claude-mem:owner-goals",
-    "claude-mem:pathfinder",
-    "claude-mem:release",
-    "claude-mem:request-progress",
-    "claude-mem:screenpipe",
-    "claude-mem:smart-explore",
-    "claude-mem:standup",
-    "claude-mem:timeline-report",
-    "claude-mem:version-bump",
-    "claude-mem:weekly-digests",
-    "claude-mem:what-the",
-    "claude-mem:wowerpoint",
-    "code-review",
-    "commit-commands:clean_gone",
-    "commit-commands:commit",
-    "equity-research:catalyst-calendar",
-    "equity-research:catalysts",
-    "equity-research:earnings",
-    "equity-research:earnings-preview",
-    "equity-research:idea-generation",
-    "equity-research:initiate",
-    "equity-research:initiating-coverage",
-    "equity-research:model-update",
-    "equity-research:morning-note",
-    "equity-research:screen",
-    "equity-research:sector",
-    "equity-research:thesis",
-    "equity-research:thesis-tracker",
-    "financial-data",
-    "industry-research",
-    "investment-checklist",
-    "orca-cli",
-    "orca-computer-use",
-    "orchestration",
-    "ponytail:ponytail",
-    "ponytail:ponytail-debt",
-    "ponytail:ponytail-gain",
-    "ponytail:ponytail-help",
-    "portfolio-review",
-    "superpowers:diagnosing-superpowers",
-    "superpowers:dispatching-parallel-agents",
-    "superpowers:executing-plans",
-    "superpowers:finishing-a-development-branch",
-    "superpowers:receiving-code-review",
-    "superpowers:requesting-code-review",
-    "superpowers:subagent-driven-development",
-    "superpowers:using-git-worktrees",
-    "superpowers:using-superpowers",
-    "superpowers:verification-before-completion",
-    "thesis-tracker"
   ]
 }
