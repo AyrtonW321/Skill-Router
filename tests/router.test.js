@@ -73,6 +73,20 @@ test('the registry table reaches the session', () => {
   assert.match(hook(project), /- bug:/);
 });
 
+test('the always list reaches the session and is not reported as new', () => {
+  const dir = path.join(home, '.skill-router');
+  const own = { always: ['demo'], tasks: [{ id: 'mine', when: 'x', use: ['y'] }] };
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'registry.json'), JSON.stringify(own));
+  assert.match(hook(project), /^always load: demo$/m);
+  const env = { ...process.env, HOME: home, USERPROFILE: home };
+  delete env.CLAUDE_CONFIG_DIR;
+  delete env.CODEX_HOME;
+  const out = execFileSync(process.execPath, [path.join(root, 'scripts', 'scan.js')], { env });
+  assert.deepStrictEqual(JSON.parse(out).new, []);
+  fs.rmSync(dir, { recursive: true });
+});
+
 test('your own registry copy wins over the shipped one', () => {
   const dir = path.join(home, '.skill-router');
   const own = { maxPicks: 1, heavy: [], tasks: [{ id: 'mine', when: 'x', use: ['y'] }] };

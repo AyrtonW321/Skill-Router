@@ -73,7 +73,10 @@ function installed() {
 }
 
 const routed = (reg) =>
-  new Set(reg.tasks.flatMap((t) => [...t.use, ...(t.also || []).map((a) => a.skill)]));
+  new Set([
+    ...(reg.always || []),
+    ...reg.tasks.flatMap((t) => [...t.use, ...(t.also || []).map((a) => a.skill)]),
+  ]);
 
 const on = installed();
 

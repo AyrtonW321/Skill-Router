@@ -7,7 +7,8 @@ const registryPath = require(path.join(__dirname, '..', 'scripts', 'registry-pat
 const ROUTE =
   'skill-router: on the first user message of this session that asks for a task, ' +
   'invoke the router:route skill with it before other work. ' +
-  'Skip greetings, and skip if it already ran.';
+  'Skip greetings, and skip if it already ran. ' +
+  'When a later message starts a different kind of task, load what the table below adds for it.';
 const INIT =
   'skill-router: this user has no skill table of their own yet, so the starter table is in use. ' +
   'Tell them once, in one line, that router:init builds one from their installed skills. ' +
@@ -31,7 +32,8 @@ function table() {
       ].join(''),
     );
     const limits = `maxPicks ${reg.maxPicks || 3}; heavy: ${(reg.heavy || []).join(', ')}`;
-    return [head, `router registry (${limits})`, ...rows].join('\n');
+    const always = reg.always?.length ? [`always load: ${reg.always.join(', ')}`] : [];
+    return [head, `router registry (${limits})`, ...always, ...rows].join('\n');
   } catch (error) {
     return `${head}\nThe registry could not be read (${error.message}). Tell the user.`;
   }

@@ -17,12 +17,13 @@ The router folder is listed in context above the registry table. If it is not, i
    - Add rows for their skills that fit no starter row, grouped by the kind of task. `when` says what the user would be asking for.
    - Route only skills someone would reach for by describing a task. Always-on modes, utilities, follow-up steps of another skill, anything normally run by name and the router's own skills go in `skipped`.
    - Where two skills do the same job, pick one for `use` and put the other in `also` with the condition that favours it. At most two `also` per row, and never make a heavy skill the `use` when a lighter one does the job.
-5. Show the whole draft as one table (task, skill), mark the places where you chose between two skills, and ask for changes. Take all corrections in one reply.
+5. Show the whole draft as one table (task, skill), mark the places where you chose between two skills, and ask for changes. In the same message ask which skills, if any, they want loaded every time; those go in `always`. Take all corrections in one reply.
 6. Write the file only after they agree:
 
    ```json
    {
      "maxPicks": 3,
+     "always": [],
      "heavy": ["skills that spawn agents, spend credits, deploy or publish"],
      "tasks": [
        {

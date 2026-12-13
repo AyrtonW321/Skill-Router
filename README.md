@@ -89,9 +89,17 @@ codex plugin add router@skill-router
 | `router:setup`              | Sets up a project: scaffold, repo basics, project instructions  |
 | `router:add <link or name>` | Reviews a new skill, installs it if you agree, and registers it |
 
-In Claude Code, type them with a `/`. The first task of a session is routed for you, and an empty
-folder gets an offer to run setup. Codex may not run the plugin's hook. If it doesn't, type
+In Claude Code, type them with a `/`. The first task of a session is routed for you, and so is a
+later message that starts a different kind of task, such as moving from a bug to interface work. An
+empty folder gets an offer to run setup. Codex may not run the plugin's hook. If it doesn't, type
 `router:route` yourself.
+
+### Skills you want every time
+
+Say "always use grilling" (or `router:add always grilling`), and the router loads that skill along
+with its picks. "Stop always using grilling" removes it. The list is the `always` line in your own
+table. A plugin that switches itself on at session start is not controlled by this list, so disable
+the plugin to stop it.
 
 ## How it works
 
