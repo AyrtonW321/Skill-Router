@@ -16,7 +16,7 @@
 <td align="center" width="25%"><h3>1 command</h3>to install</td>
 <td align="center" width="25%"><h3>26</h3>task types in the registry</td>
 <td align="center" width="25%"><h3>11</h3>test prompts to check routing on your setup</td>
-<td align="center" width="25%"><h3>~1k</h3>extra tokens per session</td>
+<td align="center" width="25%"><h3>~1k</h3>tokens added at session start</td>
 </tr>
 </table>
 
