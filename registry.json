@@ -1,0 +1,416 @@
+{
+  "notion": "collection://e9fcdcd7-ed39-45ae-b83b-a3c1c7b1c175",
+  "maxPicks": 3,
+  "heavy": [
+    "deploy-to-vercel",
+    "anthropic-skills:deep-research",
+    "investment-team",
+    "commit-commands:commit-push-pr",
+    "claude-mem:make-plan",
+    "superpowers:subagent-driven-development",
+    "superpowers:dispatching-parallel-agents"
+  ],
+  "external": [
+    "anthropic-skills:deep-research",
+    "anthropic-skills:docx",
+    "anthropic-skills:pptx",
+    "anthropic-skills:xlsx",
+    "anthropic-skills:pdf",
+    "anthropic-skills:skill-creator",
+    "coop-application:coop-application",
+    "interview-prep:interview-prep",
+    "exam-study-plan:exam-study-plan",
+    "ayrton-decision-model:ayrton-decision-model",
+    "engineering:documentation",
+    "security-review",
+    "dataviz"
+  ],
+  "tasks": [
+    {
+      "id": "idea",
+      "when": "new feature, product idea or behaviour change that is not designed yet",
+      "use": [
+        "superpowers:brainstorming"
+      ],
+      "also": [
+        {
+          "skill": "superpowers:writing-plans",
+          "when": "design agreed and the work has several steps"
+        }
+      ]
+    },
+    {
+      "id": "stress-test",
+      "when": "challenge, grill or poke holes in a plan or decision",
+      "use": [
+        "grilling"
+      ]
+    },
+    {
+      "id": "bug",
+      "when": "bug, error, failing test, crash or unexpected behaviour",
+      "use": [
+        "superpowers:systematic-debugging"
+      ]
+    },
+    {
+      "id": "tests",
+      "when": "write tests or build test-first",
+      "use": [
+        "superpowers:test-driven-development"
+      ]
+    },
+    {
+      "id": "review",
+      "when": "review a diff, branch or pull request",
+      "use": [
+        "ponytail:ponytail-review"
+      ],
+      "also": [
+        {
+          "skill": "security-review",
+          "when": "change touches auth, user data or secrets"
+        },
+        {
+          "skill": "ponytail:ponytail-audit",
+          "when": "whole repo, not a diff"
+        }
+      ]
+    },
+    {
+      "id": "web-new",
+      "when": "design a new website or landing page",
+      "use": [
+        "hallmark"
+      ],
+      "off": [
+        "frontend-design@claude-plugins-official"
+      ]
+    },
+    {
+      "id": "ui",
+      "when": "improve, fix, polish or critique an existing interface, or build UI components",
+      "use": [
+        "impeccable"
+      ],
+      "also": [
+        {
+          "skill": "web-design-guidelines",
+          "when": "audit or accessibility check"
+        }
+      ],
+      "off": [
+        "shadcn"
+      ]
+    },
+    {
+      "id": "react",
+      "when": "React or Next.js code, especially performance",
+      "use": [
+        "vercel-react-best-practices"
+      ],
+      "also": [
+        {
+          "skill": "react-doctor",
+          "when": "after changes, or asked to scan"
+        }
+      ]
+    },
+    {
+      "id": "deploy",
+      "when": "deploy or put a site online",
+      "use": [
+        "deploy-to-vercel"
+      ]
+    },
+    {
+      "id": "research",
+      "when": "research a topic, compare options, read sources",
+      "use": [
+        "research"
+      ],
+      "also": [
+        {
+          "skill": "anthropic-skills:deep-research",
+          "when": "large multi-source report"
+        },
+        {
+          "skill": "firecrawl",
+          "when": "scrape or crawl specific sites"
+        }
+      ]
+    },
+    {
+      "id": "codebase",
+      "when": "understand how an existing codebase works or is structured",
+      "use": [
+        "graphify"
+      ],
+      "also": [
+        {
+          "skill": "codebase-design",
+          "when": "designing module interfaces"
+        }
+      ]
+    },
+    {
+      "id": "writing",
+      "when": "write or edit prose other people will read: docs, README, emails, posts, copy",
+      "use": [
+        "humanizer:humanizer"
+      ],
+      "also": [
+        {
+          "skill": "engineering:documentation",
+          "when": "technical documentation"
+        },
+        {
+          "skill": "writing-guidelines",
+          "when": "review existing docs"
+        }
+      ]
+    },
+    {
+      "id": "coop",
+      "when": "co-op or job application, resume, cover letter",
+      "use": [
+        "coop-application:coop-application"
+      ]
+    },
+    {
+      "id": "interview",
+      "when": "interview preparation or mock interview",
+      "use": [
+        "interview-prep:interview-prep"
+      ],
+      "also": [
+        {
+          "skill": "interview-coach",
+          "when": "full coaching program"
+        }
+      ]
+    },
+    {
+      "id": "exams",
+      "when": "exam or deadline study schedule, studying",
+      "use": [
+        "exam-study-plan:exam-study-plan"
+      ],
+      "off": [
+        "math-olympiad@claude-plugins-official"
+      ]
+    },
+    {
+      "id": "stocks",
+      "when": "company, stock, earnings or sector analysis",
+      "use": [
+        "equity-research:earnings-analysis"
+      ],
+      "also": [
+        {
+          "skill": "trader-analyst",
+          "when": "reported numbers from SEC filings"
+        },
+        {
+          "skill": "trader-news",
+          "when": "why a price moved"
+        },
+        {
+          "skill": "equity-research:sector-overview",
+          "when": "a sector, not one company"
+        },
+        {
+          "skill": "investment-research",
+          "when": "deep value-investing research"
+        },
+        {
+          "skill": "investment-team",
+          "when": "user asks for the multi-agent team"
+        }
+      ]
+    },
+    {
+      "id": "decision",
+      "when": "what should I do, prioritise or choose, or give feedback the way I would",
+      "use": [
+        "ayrton-decision-model:ayrton-decision-model"
+      ]
+    },
+    {
+      "id": "merge-conflict",
+      "when": "git merge or rebase conflict",
+      "use": [
+        "resolving-merge-conflicts"
+      ]
+    },
+    {
+      "id": "ship",
+      "when": "commit, push or open a pull request",
+      "use": [
+        "caveman:caveman-commit"
+      ],
+      "also": [
+        {
+          "skill": "commit-commands:commit-push-pr",
+          "when": "user wants a pull request opened"
+        }
+      ]
+    },
+    {
+      "id": "prototype",
+      "when": "quick throwaway prototype to try an idea",
+      "use": [
+        "prototype"
+      ]
+    },
+    {
+      "id": "claude-config",
+      "when": "improve CLAUDE.md or Claude Code setup",
+      "use": [
+        "claude-md-management:claude-md-improver"
+      ],
+      "also": [
+        {
+          "skill": "claude-code-setup:claude-automation-recommender",
+          "when": "which hooks, skills or servers to add"
+        }
+      ]
+    },
+    {
+      "id": "new-skill",
+      "when": "create or edit a skill",
+      "use": [
+        "superpowers:writing-skills"
+      ],
+      "also": [
+        {
+          "skill": "anthropic-skills:skill-creator",
+          "when": "measuring skill performance"
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "when": "a Word, PowerPoint, Excel or PDF file",
+      "use": [],
+      "also": [
+        {
+          "skill": "anthropic-skills:docx",
+          "when": ".docx"
+        },
+        {
+          "skill": "anthropic-skills:pptx",
+          "when": ".pptx"
+        },
+        {
+          "skill": "anthropic-skills:xlsx",
+          "when": "spreadsheet"
+        },
+        {
+          "skill": "anthropic-skills:pdf",
+          "when": ".pdf"
+        }
+      ]
+    },
+    {
+      "id": "chart",
+      "when": "chart, graph or dashboard",
+      "use": [
+        "dataviz"
+      ]
+    },
+    {
+      "id": "history",
+      "when": "what was done or decided in an earlier session",
+      "use": [
+        "claude-mem:mem-search"
+      ]
+    },
+    {
+      "id": "discover",
+      "when": "no row fits and a skill for this probably exists",
+      "use": [
+        "find-skills"
+      ]
+    }
+  ],
+  "skipped": [
+    "andrej-karpathy-skills:karpathy-guidelines",
+    "caveman:cavecrew",
+    "caveman:caveman",
+    "caveman:caveman-compress",
+    "caveman:caveman-help",
+    "caveman:caveman-init",
+    "caveman:caveman-review",
+    "caveman:caveman-stats",
+    "claude-md-management:revise-claude-md",
+    "claude-mem:agent-cost-report",
+    "claude-mem:babysit",
+    "claude-mem:backup-setup",
+    "claude-mem:build",
+    "claude-mem:build-and-release",
+    "claude-mem:ccs-align",
+    "claude-mem:childhood",
+    "claude-mem:cloud-sync",
+    "claude-mem:codex-setup",
+    "claude-mem:design-is",
+    "claude-mem:do",
+    "claude-mem:handoff",
+    "claude-mem:how-it-works",
+    "claude-mem:knowledge-agent",
+    "claude-mem:learn-codebase",
+    "claude-mem:make-plan",
+    "claude-mem:mode-creator",
+    "claude-mem:oh-my-issues",
+    "claude-mem:owner-goals",
+    "claude-mem:pathfinder",
+    "claude-mem:release",
+    "claude-mem:request-progress",
+    "claude-mem:screenpipe",
+    "claude-mem:smart-explore",
+    "claude-mem:standup",
+    "claude-mem:timeline-report",
+    "claude-mem:version-bump",
+    "claude-mem:weekly-digests",
+    "claude-mem:what-the",
+    "claude-mem:wowerpoint",
+    "code-review",
+    "commit-commands:clean_gone",
+    "commit-commands:commit",
+    "equity-research:catalyst-calendar",
+    "equity-research:catalysts",
+    "equity-research:earnings",
+    "equity-research:earnings-preview",
+    "equity-research:idea-generation",
+    "equity-research:initiate",
+    "equity-research:initiating-coverage",
+    "equity-research:model-update",
+    "equity-research:morning-note",
+    "equity-research:screen",
+    "equity-research:sector",
+    "equity-research:thesis",
+    "equity-research:thesis-tracker",
+    "financial-data",
+    "industry-research",
+    "investment-checklist",
+    "orca-cli",
+    "orca-computer-use",
+    "orchestration",
+    "ponytail:ponytail",
+    "ponytail:ponytail-debt",
+    "ponytail:ponytail-gain",
+    "ponytail:ponytail-help",
+    "portfolio-review",
+    "superpowers:diagnosing-superpowers",
+    "superpowers:dispatching-parallel-agents",
+    "superpowers:executing-plans",
+    "superpowers:finishing-a-development-branch",
+    "superpowers:receiving-code-review",
+    "superpowers:requesting-code-review",
+    "superpowers:subagent-driven-development",
+    "superpowers:using-git-worktrees",
+    "superpowers:using-superpowers",
+    "superpowers:verification-before-completion",
+    "thesis-tracker"
+  ]
+}

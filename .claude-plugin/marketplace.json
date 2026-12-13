@@ -1,0 +1,6 @@
+{
+  "name": "skill-router",
+  "description": "Personal skill router.",
+  "owner": { "name": "Ayrton Wong" },
+  "plugins": [{ "name": "router", "description": "Skill router.", "source": "./" }]
+}

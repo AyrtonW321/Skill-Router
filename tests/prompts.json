@@ -1,0 +1,13 @@
+[
+  { "prompt": "My login page throws 'TypeError: cannot read properties of undefined' after submit. Help me fix it.", "expect": ["superpowers:systematic-debugging"] },
+  { "prompt": "I want to add a dark mode feature to my app, not designed yet.", "expect": ["superpowers:brainstorming"] },
+  { "prompt": "Grill me on my plan to move the database from SQLite to Postgres.", "expect": ["grilling"] },
+  { "prompt": "Write tests first for a function that parses ingredient lines.", "expect": ["superpowers:test-driven-development"] },
+  { "prompt": "Review the diff on my current branch.", "expect": ["ponytail:ponytail-review"] },
+  { "prompt": "My settings page looks cluttered. Polish the interface.", "expect": ["impeccable"] },
+  { "prompt": "Design a landing page for my recipe app.", "expect": ["hallmark"] },
+  { "prompt": "Write a README for this project.", "expect": ["humanizer:humanizer"] },
+  { "prompt": "Help me write a cover letter for a co-op job posting.", "expect": ["coop-application:coop-application"] },
+  { "prompt": "What did we decide last session about the planner feature?", "expect": ["claude-mem:mem-search"] },
+  { "prompt": "What is 2 + 2?", "expect": [] }
+]
