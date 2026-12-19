@@ -20,9 +20,9 @@ after(() => {
   fs.rmSync(project, { recursive: true, force: true });
 });
 
-function hook(cwd) {
+function hook(cwd, extra = {}) {
   const out = execFileSync(process.execPath, [path.join(root, 'hooks', 'session-start.js')], {
-    input: JSON.stringify({ cwd }),
+    input: JSON.stringify({ cwd, ...extra }),
     env: { ...process.env, HOME: home, USERPROFILE: home },
   });
   return JSON.parse(out).hookSpecificOutput.additionalContext;
@@ -67,6 +67,107 @@ test('scan lists installed skills with their descriptions', () => {
     env,
   });
   assert.deepStrictEqual(JSON.parse(out), [{ name: 'demo', description: 'Use when testing.' }]);
+});
+
+test('scan resolves marketplace plugin versions over stale installed_plugins entries and skips model-disabled skills', () => {
+  const scanHome = fs.mkdtempSync(path.join(os.tmpdir(), 'router-scan-'));
+  try {
+    const claude = path.join(scanHome, '.claude');
+    const write = (rel, content) => {
+      const file = path.join(scanHome, rel);
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, content);
+    };
+    const oldCache = path.join(claude, 'plugins', 'cache', 'acme', 'acme', '0d95a81d35a9');
+    const localSrc = path.join(scanHome, 'local-plugin');
+
+    write(
+      '.claude/settings.json',
+      JSON.stringify({ enabledPlugins: { 'acme@acme': true, 'local@local': true } }),
+    );
+    write(
+      '.claude/plugins/installed_plugins.json',
+      JSON.stringify({
+        version: 2,
+        plugins: {
+          'acme@acme': [{ scope: 'user', version: '0d95a81d35a9', installPath: oldCache }],
+          'local@local': [
+            {
+              scope: 'user',
+              version: '0.1.0',
+              installPath: path.join(claude, 'plugins', 'cache', 'local', 'local', '0.1.0'),
+            },
+          ],
+        },
+      }),
+    );
+    write(
+      '.claude/plugins/known_marketplaces.json',
+      JSON.stringify({
+        acme: {
+          source: { source: 'github', repo: 'example/acme' },
+          installLocation: path.join(claude, 'plugins', 'marketplaces', 'acme'),
+        },
+        local: {
+          source: { source: 'directory', path: localSrc },
+          installLocation: localSrc,
+        },
+      }),
+    );
+
+    write(
+      '.claude/plugins/cache/acme/acme/0d95a81d35a9/skills/old-skill/SKILL.md',
+      '---\nname: old-skill\ndescription: Stale skill.\n---\n',
+    );
+    write(
+      '.claude/plugins/cache/acme/acme/2.0.0/skills/new-skill/SKILL.md',
+      '---\nname: new-skill\ndescription: Current skill.\n---\nExample: disable-model-invocation: true\n',
+    );
+    write(
+      '.claude/plugins/cache/acme/acme/2.0.0/skills/hidden-skill/SKILL.md',
+      '---\nname: hidden-skill\ndescription: User only.\ndisable-model-invocation: true\n---\n',
+    );
+    write(
+      '.claude/plugins/marketplaces/acme/.claude-plugin/marketplace.json',
+      JSON.stringify({ plugins: [{ name: 'acme', source: './' }] }),
+    );
+    write(
+      '.claude/plugins/marketplaces/acme/.claude-plugin/plugin.json',
+      JSON.stringify({ name: 'acme', version: '2.0.0' }),
+    );
+
+    write(
+      '.claude/plugins/cache/local/local/0.1.0/skills/cached-skill/SKILL.md',
+      '---\nname: cached-skill\ndescription: Stale local cache.\n---\n',
+    );
+    write(
+      'local-plugin/.claude-plugin/marketplace.json',
+      JSON.stringify({ plugins: [{ name: 'local', source: './' }] }),
+    );
+    write(
+      'local-plugin/skills/live-skill/SKILL.md',
+      '---\nname: live-skill\ndescription: Live directory skill.\n---\n',
+    );
+
+    const env = { ...process.env, HOME: scanHome, USERPROFILE: scanHome };
+    delete env.CLAUDE_CONFIG_DIR;
+    delete env.CODEX_HOME;
+    const out = execFileSync(process.execPath, [path.join(root, 'scripts', 'scan.js'), '--list'], {
+      env,
+    });
+    assert.deepStrictEqual(JSON.parse(out), [
+      { name: 'acme:new-skill', description: 'Current skill.' },
+      { name: 'local:live-skill', description: 'Live directory skill.' },
+    ]);
+  } finally {
+    fs.rmSync(scanHome, { recursive: true, force: true });
+  }
+});
+
+test('the session hook overrides the 1% rule including after compaction', () => {
+  const sentence = 'Its picks replace any rule to load a skill on a 1% chance that it applies.';
+  assert.ok(hook(project).includes(sentence));
+  assert.ok(hook(project, { source: 'compact' }).includes(sentence));
 });
 
 test('the registry table reaches the session', () => {

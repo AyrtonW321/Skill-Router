@@ -7,6 +7,7 @@ const registryPath = require(path.join(__dirname, '..', 'scripts', 'registry-pat
 const ROUTE =
   'skill-router: on the first user message of this session that asks for a task, ' +
   'invoke the router:route skill with it before other work. ' +
+  'Its picks replace any rule to load a skill on a 1% chance that it applies. ' +
   'Skip greetings, and skip if it already ran. ' +
   'When a later message starts a different kind of task, load what the table below adds for it.';
 const INIT =

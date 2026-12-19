@@ -27,6 +27,19 @@ const list = (dir) => {
 };
 const skillsIn = (dir) => list(dir).filter((n) => fs.existsSync(path.join(dir, n, 'SKILL.md')));
 
+function frontmatter(file) {
+  try {
+    const text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+    const match = text.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
+    return match ? match[1] : '';
+  } catch {
+    return '';
+  }
+}
+
+const modelInvocable = (file) =>
+  !/^disable-model-invocation:[ \t]*['"]?true['"]?(?:[ \t]*#.*)?[ \t]*$/im.test(frontmatter(file));
+
 // The frontmatter description, including the multi-line YAML forms.
 function describe(file) {
   let text;
@@ -44,15 +57,44 @@ function describe(file) {
   return value.replace(/^(["'])(.*)\1$/, '$2').slice(0, 200);
 }
 
+// Claude Code resolves marketplace plugins from known_marketplaces.json -> marketplace.json ->
+// plugin version -> cache/<marketplace>/<plugin>/<version>, even when installed_plugins.json lags.
+function pluginPath(id, entry, marketplaces) {
+  const [plugin, marketplace] = id.split('@');
+  const mkt = marketplace && marketplaces[marketplace];
+  if (mkt?.installLocation) {
+    const manifest = json(path.join(mkt.installLocation, '.claude-plugin', 'marketplace.json'), {});
+    const item = (manifest.plugins || []).find((p) => p.name === plugin);
+    if (item && typeof item.source === 'string') {
+      const sourceDir = path.resolve(mkt.installLocation, item.source);
+      if (mkt.source?.source === 'directory' && fs.existsSync(sourceDir)) return sourceDir;
+      const version =
+        json(path.join(sourceDir, '.claude-plugin', 'plugin.json'), {}).version || item.version;
+      if (version) {
+        const cached = path.join(claude, 'plugins', 'cache', marketplace, plugin, String(version));
+        if (fs.existsSync(cached)) return cached;
+        if (fs.existsSync(sourceDir)) return sourceDir;
+      }
+    }
+  }
+  return entry.installPath;
+}
+
 // Map of skill name to the file that describes it.
 function installed() {
   const on = new Map();
   const addSkills = (dir, prefix = '') => {
-    for (const n of skillsIn(dir)) on.set(prefix + n, path.join(dir, n, 'SKILL.md'));
+    for (const n of skillsIn(dir)) {
+      const file = path.join(dir, n, 'SKILL.md');
+      if (modelInvocable(file)) on.set(prefix + n, file);
+    }
   };
   const addCommands = (dir, prefix = '') => {
-    for (const f of list(dir))
-      if (f.endsWith('.md')) on.set(prefix + f.slice(0, -3), path.join(dir, f));
+    for (const f of list(dir)) {
+      if (!f.endsWith('.md')) continue;
+      const file = path.join(dir, f);
+      if (modelInvocable(file)) on.set(prefix + f.slice(0, -3), file);
+    }
   };
 
   addSkills(path.join(claude, 'skills'));
@@ -61,13 +103,17 @@ function installed() {
 
   const enabled = json(path.join(claude, 'settings.json'), {}).enabledPlugins || {};
   const plugins = json(path.join(claude, 'plugins', 'installed_plugins.json'), {}).plugins || {};
-  for (const [id, [entry]] of Object.entries(plugins)) {
+  const marketplaces = json(path.join(claude, 'plugins', 'known_marketplaces.json'), {});
+  for (const [id, entries] of Object.entries(plugins)) {
+    const entry = entries?.[0];
     const plugin = id.split('@')[0];
-    if (plugin === 'router' || !enabled[id]) continue;
-    addSkills(path.join(entry.installPath, 'skills'), `${plugin}:`);
-    addCommands(path.join(entry.installPath, 'commands'), `${plugin}:`);
-    const single = path.join(entry.installPath, 'SKILL.md');
-    if (fs.existsSync(single)) on.set(`${plugin}:${plugin}`, single);
+    if (!entry || plugin === 'router' || !enabled[id]) continue;
+    const root = pluginPath(id, entry, marketplaces);
+    if (!root) continue;
+    addSkills(path.join(root, 'skills'), `${plugin}:`);
+    addCommands(path.join(root, 'commands'), `${plugin}:`);
+    const single = path.join(root, 'SKILL.md');
+    if (fs.existsSync(single) && modelInvocable(single)) on.set(`${plugin}:${plugin}`, single);
   }
   return on;
 }

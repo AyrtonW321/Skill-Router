@@ -2,6 +2,7 @@
   "maxPicks": 3,
   "heavy": [
     "deploy-to-vercel",
+    "research",
     "anthropic-skills:deep-research",
     "commit-commands:commit-push-pr",
     "claude-mem:make-plan",
@@ -120,10 +121,12 @@
     {
       "id": "codebase",
       "when": "understand how an existing codebase works or is structured",
-      "use": [
-        "graphify"
-      ],
+      "use": [],
       "also": [
+        {
+          "skill": "graphify",
+          "when": "above about 50 source files; search directly below that"
+        },
         {
           "skill": "codebase-design",
           "when": "designing module interfaces"
